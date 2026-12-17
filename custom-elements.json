@@ -1,0 +1,264 @@
+{
+    "schemaVersion": "1.0.0",
+    "readme": "",
+    "modules": [
+        {
+            "kind": "javascript-module",
+            "path": "src/scroller/index.ts",
+            "declarations": [
+                {
+                    "kind": "class",
+                    "description": "A horizontal tape that repeats its content and scrolls it endlessly.",
+                    "name": "CssScroller",
+                    "members": [
+                        {
+                            "kind": "field",
+                            "name": "#maxWidth",
+                            "privacy": "private",
+                            "type": {
+                                "text": "number"
+                            },
+                            "static": true,
+                            "default": "5000"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#defaultSpeed",
+                            "privacy": "private",
+                            "type": {
+                                "text": "number"
+                            },
+                            "static": true,
+                            "default": "50"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#template",
+                            "privacy": "private",
+                            "type": {
+                                "text": "HTMLTemplateElement"
+                            },
+                            "static": true
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#defaultGap",
+                            "privacy": "private",
+                            "type": {
+                                "text": "CSSNumericValue"
+                            },
+                            "static": true
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#root",
+                            "privacy": "private",
+                            "type": {
+                                "text": "ShadowRoot"
+                            }
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#scroll",
+                            "privacy": "private",
+                            "type": {
+                                "text": "HTMLDivElement"
+                            },
+                            "default": "scroll"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#scrollItemTemplate",
+                            "privacy": "private",
+                            "type": {
+                                "text": "HTMLSpanElement"
+                            },
+                            "default": "itemTemplate"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#itemsCount",
+                            "privacy": "private",
+                            "type": {
+                                "text": "number"
+                            },
+                            "default": "0"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#itemWidth",
+                            "privacy": "private",
+                            "type": {
+                                "text": "number"
+                            },
+                            "default": "0"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#animation",
+                            "privacy": "private",
+                            "type": {
+                                "text": "Animation | undefined"
+                            },
+                            "default": "undefined"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#elementInternals",
+                            "privacy": "private",
+                            "type": {
+                                "text": "ElementInternals"
+                            }
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#_initialized",
+                            "privacy": "private",
+                            "type": {
+                                "text": "boolean"
+                            },
+                            "static": true,
+                            "default": "false"
+                        },
+                        {
+                            "kind": "method",
+                            "name": "#staticInit",
+                            "static": true,
+                            "privacy": "private"
+                        },
+                        {
+                            "kind": "method",
+                            "name": "#setupAria",
+                            "privacy": "private"
+                        },
+                        {
+                            "kind": "method",
+                            "name": "#setup",
+                            "privacy": "private"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#gap",
+                            "privacy": "private",
+                            "type": {
+                                "text": "CSSNumericValue"
+                            }
+                        },
+                        {
+                            "kind": "method",
+                            "name": "#createScrollItemTemplate",
+                            "privacy": "private"
+                        },
+                        {
+                            "kind": "method",
+                            "name": "#cloneTemplate",
+                            "privacy": "private"
+                        },
+                        {
+                            "kind": "method",
+                            "name": "#setDuration",
+                            "privacy": "private"
+                        },
+                        {
+                            "kind": "method",
+                            "name": "#applySpeed",
+                            "privacy": "private"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "#didSetTabIdx",
+                            "privacy": "private",
+                            "type": {
+                                "text": "boolean"
+                            },
+                            "default": "false"
+                        },
+                        {
+                            "kind": "method",
+                            "name": "#applyUserPauseAble",
+                            "privacy": "private"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "speed",
+                            "type": {
+                                "text": "number"
+                            },
+                            "description": "`speed`"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "gap",
+                            "type": {
+                                "text": "string"
+                            },
+                            "description": "`gap`",
+                            "readonly": true
+                        },
+                        {
+                            "kind": "field",
+                            "name": "paused",
+                            "type": {
+                                "text": "boolean"
+                            },
+                            "description": "`paused` (boolean attribute)"
+                        },
+                        {
+                            "kind": "field",
+                            "name": "userPauseable",
+                            "type": {
+                                "text": "boolean"
+                            },
+                            "description": "`user-pauseable` (boolean attribute)"
+                        }
+                    ],
+                    "attributes": [
+                        {
+                            "type": {
+                                "text": "number"
+                            },
+                            "description": "Scroll speed in px/second. Default is 50 - 0 and means not moving. Can be changed at any time.",
+                            "name": "speed"
+                        },
+                        {
+                            "type": {
+                                "text": "string"
+                            },
+                            "description": "Space between repeats, as a CSS length (% unit is weird though). Default is `1rem`.",
+                            "name": "gap"
+                        },
+                        {
+                            "type": {
+                                "text": "boolean"
+                            },
+                            "description": "Pauses the scrolling. Attribute present means `true`, whatever its value is.",
+                            "name": "paused"
+                        },
+                        {
+                            "type": {
+                                "text": "boolean"
+                            },
+                            "description": "Whether the scrolling shall be pauseable by a user hovering or focusing the scroller element. Attribute present means `true`, whatever its value is.",
+                            "name": "user-pauseable"
+                        }
+                    ],
+                    "superclass": {
+                        "name": "HTMLElement"
+                    },
+                    "tagName": "css-scroller",
+                    "customElement": true
+                }
+            ],
+            "exports": [
+                {
+                    "kind": "js",
+                    "name": "CssScroller",
+                    "declaration": {
+                        "name": "CssScroller",
+                        "module": "src/scroller/index.ts"
+                    }
+                }
+            ]
+        }
+    ]
+}

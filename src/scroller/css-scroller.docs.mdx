@@ -1,0 +1,55 @@
+import { Meta, Title, Description, Primary, Controls, Markdown, Stories } from "@storybook/addon-docs/blocks";
+import * as stories from "./css-scroller.stories";
+import manifest from "../../custom-elements.json";
+
+export const element = manifest.modules
+    .flatMap((module) => module.declarations ?? [])
+    .find((declaration) => declaration.tagName === "css-scroller");
+
+export const properties = element.members.filter(
+    (member) => member.kind === "field" && !member.static && !member.privacy
+);
+
+export const ApiTable = ({ items }) => (
+    <table>
+        <thead>
+            <tr style={{ textAlign: "left" }}>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Attribute</th>
+                <th>Read only</th>
+            </tr>
+        </thead>
+        <tbody>
+            {items.map((item) => (
+                <tr key={item.name}>
+                    <td>
+                        <code>{item.name}</code>
+                    </td>
+                    <td>
+                        <code>{item.type?.text}</code>
+                    </td>
+                    <td>
+                        <Markdown>{item.description ?? ""}</Markdown>
+                    </td>
+                    <td style={{ textAlign: "center" }}>{item.readonly ? "✅" : ""}</td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+);
+
+<Meta of={stories} />
+
+<Title />
+<Description />
+<Primary />
+<Controls />
+
+## Properties
+
+Element properties reflecting HTML attributes.
+
+<ApiTable items={properties} />
+
+<Stories />

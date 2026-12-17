@@ -1,13 +1,57 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>css-scroller</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./src/style.css" />
+        <script type="module">
+            import { define } from "./src/main.ts";
+            define();
+        </script>
+        <title>css-scroller</title>
+        <style>
+            css-scroller {
+                &:hover {
+                    outline: 1px dotted red;
+                }
+                padding-block: 1rem;
+                margin-block-end: 0.25rem;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Heja</h1>
+
+        <section>
+            <css-scroller speed="50">
+                En scrollande <span style="color: red">apa</span> som vrålar och håller på. Varje torsdag fm. till
+                söndag em. - flera hundra decibel!
+            </css-scroller>
+
+            <css-scroller speed="150" user-pauseable>
+                En scrollande <span style="color: red">apa</span> som vrålar och håller på. Varje torsdag fm. till
+                söndag em. - flera hundra decibel!
+            </css-scroller>
+        </section>
+
+        <section>
+            <css-scroller speed="75" gap="25vw">
+                En scrollande APA som vrålar och håller på. Varje torsdag fm. till söndag em. - flera hundra decibel!
+            </css-scroller>
+        </section>
+        <script type="module">
+            const scrollers = document.querySelectorAll("css-scroller");
+            const max = scrollers.length - 1;
+            let current = 0;
+            document.addEventListener("click", () => {
+                const s = scrollers.item(current);
+                s.paused = !s.paused;
+                current += 1;
+                if (current > max) {
+                    current = 0;
+                }
+            });
+        </script>
+    </body>
 </html>

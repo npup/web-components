@@ -1,0 +1,41 @@
+<template>
+    <style>
+        :host {
+            display: block;
+            width: 160%;
+            transform: translateX(-30%);
+            transform-origin: 60% center;
+        }
+        .container {
+            overflow: clip;
+        }
+
+        .scroll {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: scroller var(--css-scroller--duration) linear infinite;
+            .item {
+                flex-shrink: 0;
+                padding-inline: var(--css-scroller--padding-inline, 1rem);
+            }
+        }
+
+        @keyframes scroller {
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Pause on paused attr present */
+        :host([paused]) .scroll,
+        /* Pause on hover and focus (TODO: and maybe focus inside?) */
+        :host([user-pauseable]:hover) .scroll,
+        :host([user-pauseable]:focus) .scroll {
+            animation-play-state: paused;
+        }
+    </style>
+    <div class="container">
+        <div class="scroll"></div>
+    </div>
+</template>
