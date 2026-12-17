@@ -1,5 +1,5 @@
 import { moduleName } from "./constants";
-import { CssScroller, token } from "./scroller/";
+import { CssScroller, token } from "./elements/css-scroller/";
 export type { CssScroller };
 
 export function define(name?: string) {

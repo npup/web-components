@@ -1,6 +1,6 @@
 import { Meta, Title, Description, Primary, Controls, Markdown, Stories } from "@storybook/addon-docs/blocks";
 import * as stories from "./css-scroller.stories";
-import manifest from "../../custom-elements.json";
+import manifest from "../../../custom-elements.json";
 
 export const element = manifest.modules
     .flatMap((module) => module.declarations ?? [])

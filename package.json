@@ -1,5 +1,5 @@
 {
-    "name": "css-scroller",
+    "name": "@npup/ce",
     "version": "0.0.1",
     "private": false,
     "type": "module",
@@ -13,7 +13,7 @@
         "prestorybook:build": "npm run manifest:generate",
         "storybook:start": "storybook dev -p 6006",
         "storybook:build": "storybook build -o dist-storybook",
-        "manifest:generate": "cem analyze --globs \"src/scroller/**/*.ts\" --exclude \"src/**/*.stories.ts\""
+        "manifest:generate": "cem analyze --globs \"src/elements/**/*.ts\" --exclude \"src/elements/**/*.stories.ts\""
     },
     "devDependencies": {
         "@custom-elements-manifest/analyzer": "0.11.0",

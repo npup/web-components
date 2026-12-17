@@ -1,5 +1,5 @@
 import html from "./template.html?raw";
-import { moduleName } from "../constants";
+import { moduleName } from "../../constants";
 
 function parseTemplate(source: string): HTMLTemplateElement {
     const outer = document.createElement("template");
@@ -77,7 +77,6 @@ export class CssScroller extends HTMLElement {
     }
 
     #setupAria() {
-        this.#elementInternals = this.attachInternals();
         this.#elementInternals.role = "marquee";
         this.#elementInternals.ariaLabel = "Scrolling message";
     }
