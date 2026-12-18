@@ -1,8 +1,32 @@
 {
-    "name": "@npup/ce",
+    "name": "@npup/web-components",
     "version": "0.0.1",
     "private": false,
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "github:npup/web-components"
+    },
+    "files": [
+        "dist",
+        "custom-elements.json"
+    ],
     "type": "module",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./css-scroller": {
+            "types": "./dist/css-scroller.d.ts",
+            "default": "./dist/css-scroller.js"
+        },
+        "./custom-elements.json": "./custom-elements.json"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
     "scripts": {
         "prepare": "vp config",
         "prebuild": "npm run manifest:generate",
@@ -13,7 +37,8 @@
         "prestorybook:build": "npm run manifest:generate",
         "storybook:start": "storybook dev -p 6006",
         "storybook:build": "storybook build -o dist-storybook",
-        "manifest:generate": "cem analyze --globs \"src/elements/**/*.ts\" --exclude \"src/elements/**/*.stories.ts\""
+        "manifest:generate": "cem analyze --globs \"src/elements/**/component.ts\" --exclude \"src/elements/**/*.stories.ts\"",
+        "prepublishOnly": "npm run build"
     },
     "devDependencies": {
         "@custom-elements-manifest/analyzer": "0.11.0",

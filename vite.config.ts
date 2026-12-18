@@ -32,7 +32,15 @@ export default defineConfig({
         rules: { "vite-plus/prefer-vite-plus-imports": "error" },
         options: { typeAware: true, typeCheck: true },
     },
-    pack: { entry: ["src/main.ts"], platform: "browser", dts: true, plugins: [pluginRaw()] },
+    pack: {
+        entry: {
+            index: "src/main.ts",
+            "css-scroller": "src/elements/css-scroller/index.ts",
+        },
+        platform: "browser",
+        dts: true,
+        plugins: [pluginRaw()],
+    },
     test: {
         projects: [
             {

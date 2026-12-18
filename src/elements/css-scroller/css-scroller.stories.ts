@@ -1,7 +1,7 @@
 import type { Meta, StoryContext, StoryObj } from "@storybook/web-components-vite";
 import { html, render } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
-import type { CssScroller } from "./index";
+import type { CssScroller } from "./component";
 
 type Args = Pick<CssScroller, "speed" | "gap" | "paused"> & {
     "user-pauseable": boolean;
