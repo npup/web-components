@@ -17,7 +17,7 @@ jobs:
             release_created: ${{ steps.release.outputs.release_created }}
         steps:
             # reads release-please-config.json and .release-please-manifest.json
-            - uses: googleapis/release-please-action@v4
+            - uses: googleapis/release-please-action@v5
               id: release
 
     publish:
