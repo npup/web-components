@@ -6,6 +6,7 @@ name: Release
 on:
     push:
         branches: [master]
+    workflow_dispatch:
 
 jobs:
     release-please:
@@ -32,7 +33,7 @@ jobs:
 
             - uses: actions/setup-node@v5
               with:
-                  node-version: 24
+                  node-version: 26
                   registry-url: https://registry.npmjs.org
 
             # match the npm version pinned in package.json devEngines
@@ -42,3 +43,36 @@ jobs:
 
             # prepublishOnly runs the build (manifest + vp pack)
             - run: npm publish
+
+    storybook:
+        needs: release-please
+        if: ${{ needs.release-please.outputs.release_created || github.event_name == 'workflow_dispatch' }}
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pages: write # deploy to GitHub Pages
+            id-token: write # required by deploy-pages
+        environment:
+            name: github-pages # created when Pages source is set to GitHub Actions
+            url: ${{ steps.deploy.outputs.page_url }}
+        steps:
+            - uses: actions/checkout@v5
+
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: 26
+
+            # match the npm version pinned in package.json devEngines
+            - run: npm install -g npm@12.2.3
+
+            - run: npm ci
+
+            # prestorybook:build generates the manifest
+            - run: npm run storybook:build
+
+            - uses: actions/upload-pages-artifact@v5
+              with:
+                  path: dist-storybook
+
+            - uses: actions/deploy-pages@v5
+              id: deploy
