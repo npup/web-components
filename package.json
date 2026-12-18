@@ -5,7 +5,7 @@
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "github:npup/web-components"
+        "url": "git+https://github.com/npup/web-components.git"
     },
     "files": [
         "dist",

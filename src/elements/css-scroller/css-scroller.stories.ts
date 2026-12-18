@@ -3,6 +3,9 @@ import { html, render } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import type { CssScroller } from "./component";
 
+import { defineCssScroller } from "./index";
+defineCssScroller();
+
 type Args = Pick<CssScroller, "speed" | "gap" | "paused"> & {
     "user-pauseable": boolean;
     userPauseable?: never;

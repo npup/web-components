@@ -1,0 +1,44 @@
+name: Release
+
+# Every push to master lets release-please update its release PR.
+# Merging that PR creates the tag and GitHub release, and then the publish job runs.
+# (npm's trusted publisher is tied to this file name, npm-publish.yml.)
+on:
+    push:
+        branches: [master]
+
+jobs:
+    release-please:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write # create tags and releases
+            pull-requests: write # create and update the release PR
+        outputs:
+            release_created: ${{ steps.release.outputs.release_created }}
+        steps:
+            # reads release-please-config.json and .release-please-manifest.json
+            - uses: googleapis/release-please-action@v4
+              id: release
+
+    publish:
+        needs: release-please
+        if: ${{ needs.release-please.outputs.release_created }}
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            id-token: write # lets npm verify this workflow via OIDC (trusted publishing)
+        steps:
+            - uses: actions/checkout@v5
+
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: 24
+                  registry-url: https://registry.npmjs.org
+
+            # match the npm version pinned in package.json devEngines
+            - run: npm install -g npm@12.2.3
+
+            - run: npm ci
+
+            # prepublishOnly runs the build (manifest + vp pack)
+            - run: npm publish
