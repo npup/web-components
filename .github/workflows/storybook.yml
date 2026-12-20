@@ -1,0 +1,47 @@
+name: Storybook
+
+# Builds Storybook and deploys it to GitHub Pages.
+# Runs by hand (Run workflow), and from the Release workflow after a successful npm publish.
+on:
+    workflow_dispatch:
+    workflow_call:
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pages: write # deploy to GitHub Pages
+            id-token: write # required by deploy-pages
+        # one deploy at a time; a queued one waits instead of cancelling the running one
+        concurrency:
+            group: pages
+            cancel-in-progress: false
+        environment:
+            name: github-pages # created when Pages source is set to GitHub Actions
+            url: ${{ steps.deploy.outputs.page_url }}
+        steps:
+            - uses: actions/checkout@v5
+
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: 26
+
+            # match the npm version pinned in package.json devEngines
+            - run: npm install -g npm@12.2.3
+
+            - run: npm ci
+
+            # prestorybook:build generates the manifest
+            - run: npm run storybook:build
+
+            # artifact named per attempt, so re-runs don't find two "github-pages" artifacts
+            - uses: actions/upload-pages-artifact@v5
+              with:
+                  path: dist-storybook
+                  name: github-pages-${{ github.run_attempt }}
+
+            - uses: actions/deploy-pages@v5
+              id: deploy
+              with:
+                  artifact_name: github-pages-${{ github.run_attempt }}
