@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/npup/web-components/compare/web-components-v0.1.0...web-components-v0.1.1) (2026-12-20)
+
+
+### Continuous Integration
+
+* release job and publishing flow fixes ([6922e0c](https://github.com/npup/web-components/commit/6922e0c03a31ca7c0d96db9d0c80431b6119c167))
+
 ## [0.1.0](https://github.com/npup/web-components/compare/web-components-v0.0.1...web-components-v0.1.0) (2026-12-20)
 
 
