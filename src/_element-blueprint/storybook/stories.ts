@@ -2,9 +2,9 @@ import type { Meta, StoryContext, StoryObj } from "@storybook/web-components-vit
 import { render } from "lit";
 import { html, unsafeStatic } from "lit/static-html.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
-import { type BlueprintElement, elementName } from "./component";
+import { type BlueprintElement, elementName } from "../component";
 
-import { defineBlueprintElement } from "./index";
+import { defineBlueprintElement } from "../index";
 defineBlueprintElement();
 
 const tag = unsafeStatic(elementName);
