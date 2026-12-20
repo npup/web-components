@@ -350,7 +350,7 @@
         },
         {
           "kind": "class",
-          "description": "A horizontal tape that repeats its content and scrolls it endlessly.\n\nThe tag content is duplicated as needed and animated from right to left.\nYou can style the `css-scroller` tag itself, and its content as you like.\n\nThere are attributes for `speed`, `paused`, `user-pausable` and `gap`, which\nare also reflected as read/write props (except `gap`, which is not writeable).",
+          "description": "A horizontal tape that repeats its content and scrolls it endlessly.\n\nThe tag content is duplicated as needed and animated from right to left.\n\n### Styling\n\nThe `css-scroller` tag itself can be styled as any element.\n\nIts content is rendered as copies inside the component's shadow root, so page CSS\nselectors (like `css-scroller button`) do not reach it. What does reach it:\n\n- Inline styles in the content (`style=\"...\"`), which are copied along\n- [Inherited](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Inheritance) properties\n  set on `css-scroller` or its ancestors, like `color`, `font-*`, `line-height`, `letter-spacing`,\n  `text-transform`, `text-shadow` and `white-space`\n- Custom properties (`--my-color`), so theme variables can be used in inline styles via `var(--my-color)`\n\nNon-inherited properties like `background`, `border` and `padding` apply to the `css-scroller` box only.\n\nThere are attributes for `speed`, `paused`, `user-pausable` and `gap`, which\nare also reflected as read/write props (except `gap`, which is not writeable).",
           "name": "CssScroller",
           "members": [
             {
