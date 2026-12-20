@@ -34,7 +34,6 @@ jobs:
             - uses: actions/setup-node@v5
               with:
                   node-version: 26
-                  registry-url: https://registry.npmjs.org
 
             # match the npm version pinned in package.json devEngines
             - run: npm install -g npm@12.2.3
