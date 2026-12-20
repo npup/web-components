@@ -42,10 +42,10 @@ jobs:
             - run: npm ci
 
             # prepublishOnly runs the build (manifest + vp pack)
-            - run: npm publish
+            - run: npm stage publish
 
     storybook:
-        needs: release-please
+        needs: [release-please, publish]
         if: ${{ needs.release-please.outputs.release_created }}
         runs-on: ubuntu-latest
         permissions:
