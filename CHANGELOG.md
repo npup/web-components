@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/npup/web-components/compare/web-components-v0.1.2...web-components-v0.1.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **css-scroller:** stay within container, ignore stylesheets in content ([7036ce3](https://github.com/npup/web-components/commit/7036ce3bf414bab70ab829e40e6538eccf1f7f02))
+
 ## [0.1.2](https://github.com/npup/web-components/compare/web-components-v0.1.1...web-components-v0.1.2) (2026-12-20)
 
 
