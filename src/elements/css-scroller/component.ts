@@ -5,7 +5,7 @@ declare global {
         "css-scroller": CssScroller;
     }
 }
-const moduleName = "css-scroller";
+export const elementName = "css-scroller";
 
 const uid = "156fe75c-7b57-4290-b8b4-66dcc4af5ac6"; // must _never_ change
 /** @internal */
@@ -24,18 +24,19 @@ export class CssScroller extends HTMLElement {
     /** @internal */
     static [token] = true;
 
+    static #template: HTMLTemplateElement; // instantiated lazily on first constructor call
+    #root: ShadowRoot;
+    #elementInternals: ElementInternals;
+
     static #maxWidth = 5000; // px ("should be enough for anyone")
     static #defaultSpeed = 50; // px/second
-    static #template: HTMLTemplateElement; // instantiated lazily on first constructor call
     static #defaultGap: CSSNumericValue; // instantiated lazily on first constructor call
 
-    #root: ShadowRoot;
     #scroll: HTMLDivElement;
     #scrollItemTemplate: HTMLSpanElement;
     #itemsCount: number;
     #itemWidth: number;
     #animation: Animation | undefined;
-    #elementInternals: ElementInternals;
 
     static #_initialized = false;
     static #staticInit() {
@@ -51,14 +52,12 @@ export class CssScroller extends HTMLElement {
         super();
         CssScroller.#staticInit();
         this.#root = this.attachShadow({ mode: "closed" });
-        const id = Math.floor(Math.random() * 1e9).toString(20);
         this.#root.append(document.importNode(CssScroller.#template.content, true));
         const scroll = this.#root.querySelector<HTMLDivElement>(".scroll");
         if (!scroll) {
-            throw Error(`${moduleName}: Did not find .scroll div element in css-scroller tpl`);
+            throw Error(`${elementName}: Did not find .scroll div element in css-scroller tpl`);
         }
         this.#scroll = scroll;
-        scroll.setAttribute("data-css-scroller--id", id);
         this.#itemsCount = 0;
         this.#itemWidth = 0;
         this.#animation = undefined;
@@ -101,9 +100,9 @@ export class CssScroller extends HTMLElement {
                 this.#gap = CSSNumericValue.parse(gapAttr);
             } catch (ex: unknown) {
                 const msg = ex instanceof Error ? ex.message : String(ex);
-                console.error(`${moduleName}: Error`, msg);
+                console.error(`${elementName}: Error`, msg);
                 console.warn(
-                    `${moduleName}: Invalid gap attribute "${gapAttr}". Falling back to "${CssScroller.#defaultGap.toString()}"`
+                    `${elementName}: Invalid gap attribute "${gapAttr}". Falling back to "${CssScroller.#defaultGap.toString()}"`
                 );
                 this.#gap = CssScroller.#defaultGap;
             }
@@ -244,7 +243,7 @@ function parseTemplate(source: string): HTMLTemplateElement {
     outer.innerHTML = source;
     const inner = outer.content.querySelector("template");
     if (!inner) {
-        throw Error(`${moduleName}: Did not find <template> in css-scroller template file`);
+        throw Error(`${elementName}: Did not find <template> in template file`);
     }
     return inner;
 }

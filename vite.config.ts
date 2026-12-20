@@ -6,6 +6,10 @@ import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "vite-plus/test/browser-playwright";
 
 export default defineConfig({
+    resolve: {
+        tsconfigPaths: true,
+    },
+
     build: {
         outDir: "dist-demo",
         emptyOutDir: true,
@@ -36,6 +40,7 @@ export default defineConfig({
         entry: {
             index: "src/main.ts",
             "css-scroller": "src/elements/css-scroller/index.ts",
+            "copy-button": "src/elements/copy-button/index.ts",
         },
         platform: "browser",
         dts: true,
