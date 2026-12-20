@@ -30,6 +30,7 @@ export default defineConfig({
         insertFinalNewline: true,
         singleQuote: false,
         trailingComma: "es5",
+        ignorePatterns: ["custom-elements.json", "CHANGELOG.md", "package-lock.json", ".storybook/storybook.lock"],
     },
     lint: {
         jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
