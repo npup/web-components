@@ -9,7 +9,7 @@ export default definePreview({
     addons: [addonA11y(), addonDocs(), addonThemes()],
     decorators: [
         withThemeByDataAttribute({
-            defaultTheme: "none",
+            defaultTheme: "theme-1",
             attributeName: "data-theme",
             themes: {
                 none: "",
