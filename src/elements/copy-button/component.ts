@@ -39,7 +39,17 @@ const Attr = {
     FOR: "for",
     NO_HAPTIC: "no-haptic",
     NO_HIGHLIGHT: "no-highlight",
+    BUTTON_TITLE: "button-title",
+    STATUS_FAILURE: "status-failure",
+    STATUS_SUCCESS: "status-success",
 } as const;
+
+const Texts = {
+    BUTTON_TITLE: { value: "Copy text", attr: Attr.BUTTON_TITLE },
+    STATUS_SUCCESS: { value: "Copied!", attr: Attr.STATUS_SUCCESS },
+    STATUS_FAILURE: { value: "Copying failed", attr: Attr.STATUS_FAILURE },
+} as const;
+type TextKey = keyof typeof Texts;
 
 /**
  * A button that can copy some element's text into the clipboard.
@@ -69,6 +79,9 @@ const Attr = {
  * @attr {string} for - id of element to copy on activating the control
  * @attr {boolean} no-haptic - boolean attribute, whether to disallow a subtle haptic feedback effect on copy attempts
  * @attr {boolean} no-highlight - boolean attribute, whether to disallow a highlight feedback effect on the target element on copy success
+ * @attr {string} button-title - override of the title text for the actual copy button. Default is `Copy text`.
+ * @attr {string} status-success - override of the status text for successful copying. Default is `Copied!`.
+ * @attr {string} status-failure - override of the status text for failed copying. Default is `Copying failed`.
  * @fires copy-button--success - Text was copied. `detail: { target, text }`
  * @fires copy-button--failure - Copying failed. `detail: { target, error }`
  */
@@ -92,6 +105,12 @@ export class CopyButton extends HTMLElement {
     static [token] = true;
 
     #root: ShadowRoot;
+
+    /** @internal */
+    #getText(key: TextKey): string {
+        const { attr, value } = Texts[key];
+        return (this.getAttribute(attr) ?? "").trim() || value;
+    }
 
     constructor() {
         super();
@@ -200,7 +219,7 @@ export class CopyButton extends HTMLElement {
         this.#showFeedback("success");
         this.#tryHighlightTarget(target);
         this.#tryBzzz("success");
-        this.#setStatusText("Copied");
+        this.#setStatusText(this.#getText("STATUS_SUCCESS"));
         this.#dispatchEventStatusSuccess(target, text);
     }
 
@@ -208,7 +227,7 @@ export class CopyButton extends HTMLElement {
         console.error(`${elementName}: failed copying text from element '${this.for}'`, error);
         this.#showFeedback("failure");
         this.#tryBzzz("failure");
-        this.#setStatusText("Copy failed");
+        this.#setStatusText(this.#getText("STATUS_FAILURE"));
         this.#dispatchEventStatusFailure(target, error);
     }
 
@@ -226,6 +245,7 @@ export class CopyButton extends HTMLElement {
     }
 
     connectedCallback() {
+        this.#setButtonTitleFromAttr();
         this.#button.addEventListener("click", this.#handleButtonClick);
     }
 
@@ -306,4 +326,26 @@ export class CopyButton extends HTMLElement {
     set for(id: string) {
         this.setAttribute(Attr.FOR, id);
     }
+
+    /** @internal */
+    #setButtonTitleFromAttr() {
+        this.#button.title = this.#getText("BUTTON_TITLE");
+    }
+
+    static observedAttributes = [Attr.BUTTON_TITLE] as const;
+    attributeChangedCallback(
+        name: ObservedAttributeName,
+        _oldValue: string | null | undefined,
+        _newValue: string | null | undefined
+    ) {
+        switch (name) {
+            case Attr.BUTTON_TITLE:
+                this.#setButtonTitleFromAttr();
+                break;
+            default:
+                break;
+        }
+    }
 }
+
+type ObservedAttributeName = (typeof CopyButton.observedAttributes)[number];

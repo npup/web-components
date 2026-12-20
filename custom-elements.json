@@ -308,6 +308,27 @@
               },
               "description": "boolean attribute, whether to disallow a highlight feedback effect on the target element on copy success",
               "name": "no-highlight"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "override of the title text for the actual copy button. Default is `Copy text`.",
+              "name": "button-title"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "override of the status text for successful copying. Default is `Copied!`.",
+              "name": "status-success"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "override of the status text for failed copying. Default is `Copying failed`.",
+              "name": "status-failure"
             }
           ],
           "superclass": {
