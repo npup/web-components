@@ -43,3 +43,23 @@ function ensureTemplate(elementName: string, source: string, ctor: CustomElement
     templates.set(ctor, template);
     return template;
 }
+
+type ElemCtor<T> = new () => T;
+export function assertElement<T extends Element>(
+    elemType: ElemCtor<T>,
+    root: ParentNode,
+    selector: string,
+    source?: string
+): T {
+    const sourceString = source ? `${source}: ` : "";
+    const node = root.querySelector(selector);
+    if (node == null) {
+        throw Error(`${sourceString}Element not found for selector '${selector}'`);
+    }
+    if (!(node instanceof elemType)) {
+        throw Error(
+            `${sourceString}Node found was not of the expected type. Expected: ${elemType.name}, actual: ${node.constructor.name}`
+        );
+    }
+    return node;
+}
