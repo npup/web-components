@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/npup/web-components/compare/web-components-v0.1.3...web-components-v0.2.0) (2026-12-20)
+
+
+### Features
+
+* **copy-button:** customizable button title and status texts ([#7](https://github.com/npup/web-components/issues/7)) ([87efbb0](https://github.com/npup/web-components/commit/87efbb036a2017a954c4ae17f6f931b23044aeb2))
+
 ## [0.1.3](https://github.com/npup/web-components/compare/web-components-v0.1.2...web-components-v0.1.3) (2026-12-20)
 
 
