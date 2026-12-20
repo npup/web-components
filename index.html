@@ -8,8 +8,10 @@
         <script type="module">
             import { defineCssScroller } from "./src/main.ts";
             defineCssScroller();
+            import { defineCopyButton } from "./src/main.ts";
+            defineCopyButton();
         </script>
-        <title>css-scroller</title>
+        <title>Web Components</title>
         <style>
             css-scroller {
                 &:hover {
@@ -21,7 +23,9 @@
         </style>
     </head>
     <body>
-        <h1>Heja</h1>
+        <h1>Web Components</h1>
+
+        <h2>Css Scroller</h2>
 
         <section>
             <css-scroller speed="50">
@@ -40,6 +44,18 @@
                 En scrollande APA som vrålar och håller på. Varje torsdag fm. till söndag em. - flera hundra decibel!
             </css-scroller>
         </section>
+
+        <h2>Copy Button</h2>
+        <fieldset>
+            <legend>Example</legend>
+            <copy-button for="copy1"></copy-button>
+            <p id="copy1">
+                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Numquam enim debitis, quia expedita corrupti
+                reprehenderit omnis quaerat cumque laborum ullam, praesentium aliquam nesciunt ad fuga odit. Id repellat
+                saepe aliquid! <br />
+                Heja Sverige!
+            </p>
+        </fieldset>
         <script type="module">
             const scrollers = document.querySelectorAll("css-scroller");
             const max = scrollers.length - 1;
