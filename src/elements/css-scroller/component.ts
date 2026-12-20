@@ -14,8 +14,14 @@ export const token: symbol = Symbol.for(`CssScroller:${uid}`);
 /**
  * A horizontal tape that repeats its content and scrolls it endlessly.
  *
+ * The tag content is duplicated as needed and animated from right to left.
+ * You can style the `css-scroller` tag itself, and its content as you like.
+ *
+ * There are attributes for `speed`, `paused`, `user-pausable` and `gap`, which
+ * are also reflected as read/write props (except `gap`, which is not writeable).
+ *
  * @tag css-scroller
- * @attr {number} speed - Scroll speed in px/second. Default is 50 - 0 and means not moving. Can be changed at any time.
+ * @attr {number} speed - Scroll speed in px/second. Default is 50 - 0 and means not moving.
  * @attr {string} gap - Space between repeats, as a CSS length (% unit is weird though). Default is `1rem`.
  * @attr {boolean} paused - Pauses the scrolling. Attribute present means `true`, whatever its value is.
  * @attr {boolean} user-pauseable - Whether the scrolling shall be pauseable by a user hovering or focusing the scroller element. Attribute present means `true`, whatever its value is.

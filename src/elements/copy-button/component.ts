@@ -38,15 +38,14 @@ export const token: symbol = Symbol.for(`${elementName}:${uid}`);
 /**
  * A button that can copy some element's text into the clipboard.
  *
- * - Its `for` attribute takes the `ìd` of an element whose text shall be copied.
- * - The button renders with its default icon, or, if provided - with slotted content.
+ * - Its `for` attribute takes the `ìd` of an element whose text shall be copied
+ * - The button renders with its default icon, or, if provided - with slotted content
  *
- * There is visual (including animations) and haptic feeback.
+ * There is both visual (including animations), and haptic feeback.
  *
- * - Haptic feedback can be opted out of with the attribute `no-haptic`
  * - A highlight effect on the target element can be opted out of with the attribute `no-highlight`
- *
- * The moving animations respect a user's `prefers-reduced-motion` setting.
+ * - The moving animations respect a user's `prefers-reduced-motion` setting
+ * - Haptic feedback can be opted out of with the attribute `no-haptic`
  *
  * Success and failure events are dispatched, for anyone to listen to:
  * ```javascript
