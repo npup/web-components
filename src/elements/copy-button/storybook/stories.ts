@@ -2,6 +2,7 @@ import type { Meta, StoryContext, StoryObj } from "@storybook/web-components-vit
 import { action } from "storybook/actions";
 import { render } from "lit";
 import { ref } from "lit/directives/ref.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 import { html, unsafeStatic } from "lit/static-html.js";
 import { CopyButton, elementName, forceReducedMotionPref } from "../component";
 
@@ -14,6 +15,9 @@ const tag = unsafeStatic(elementName);
 type Args = Pick<CopyButton, "for"> & {
     "no-haptic": boolean;
     "no-highlight": boolean;
+    "button-title"?: string;
+    "status-success"?: string;
+    "status-failure"?: string;
     forceMotionPref: null | "full" | "reduced";
     customContent: string;
 };
@@ -22,12 +26,24 @@ const meta = {
     component: "copy-button",
     title: "CopyButton",
     render(args) {
-        const { for: forId, "no-haptic": noHaptic, "no-highlight": noHighlight, forceMotionPref, customContent } = args;
+        const {
+            for: forId,
+            "no-haptic": noHaptic,
+            "no-highlight": noHighlight,
+            "button-title": buttonTitle,
+            "status-success": statusSuccess,
+            "status-failure": statusFailure,
+            forceMotionPref,
+            customContent,
+        } = args;
         return html`
             <${tag}
                 for="${forId}"
                 ?no-haptic=${noHaptic}
                 ?no-highlight=${noHighlight}
+                button-title=${ifDefined(buttonTitle)}
+                status-success=${ifDefined(statusSuccess)}
+                status-failure=${ifDefined(statusFailure)}
                 @copy-button--success=${storybookLogEvent}
                 @copy-button--failure=${storybookLogEvent}
                 ${ref((el) => {
@@ -63,6 +79,27 @@ const meta = {
                 labels: { null: "OS setting", full: "Full motion", reduced: "Reduced motion" },
             },
             options: [null, "full", "reduced"],
+        },
+        "button-title": {
+            control: {
+                type: "select",
+                labels: { undefined: "Default", "Kopiera text": "Swedish", "Copier le texte": "French" },
+            },
+            options: [undefined, "Kopiera text", "Copier le texte"],
+        },
+        "status-success": {
+            control: {
+                type: "select",
+                labels: { undefined: "Default", "Kopierat!": "Swedish", "Copié!": "French" },
+            },
+            options: [undefined, "Kopierat!", "Copié!"],
+        },
+        "status-failure": {
+            control: {
+                type: "select",
+                labels: { undefined: "Default", "Kopiering misslyckades": "Swedish", "La copie a échoué": "French" },
+            },
+            options: [undefined, "Kopiering misslyckades", "La copie a échoué"],
         },
     },
     args: {
