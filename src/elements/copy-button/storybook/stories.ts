@@ -3,9 +3,9 @@ import { action } from "storybook/actions";
 import { render } from "lit";
 import { ref } from "lit/directives/ref.js";
 import { html, unsafeStatic } from "lit/static-html.js";
-import { CopyButton, elementName, forceReducedMotionPref } from "./component";
+import { CopyButton, elementName, forceReducedMotionPref } from "../component";
 
-import { defineCopyButton } from "./index";
+import { defineCopyButton } from "../index";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 defineCopyButton();
 
@@ -21,7 +21,6 @@ type Args = Pick<CopyButton, "for"> & {
 const meta = {
     component: "copy-button",
     title: "CopyButton",
-    tags: ["autodocs"],
     render(args) {
         const { for: forId, "no-haptic": noHaptic, "no-highlight": noHighlight, forceMotionPref, customContent } = args;
         return html`

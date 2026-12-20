@@ -41,13 +41,14 @@
         "prestorybook:build": "npm run manifest:generate",
         "storybook:start": "storybook dev -p 6006 --host 0.0.0.0",
         "storybook:build": "storybook build -o dist-storybook",
-        "manifest:generate": "cem analyze --globs \"src/elements/**/component.ts\" --exclude \"src/elements/**/*.stories.ts\"",
+        "manifest:generate": "cem analyze --globs \"src/elements/**/component.ts\"",
         "prepublishOnly": "npm run build"
     },
     "devDependencies": {
         "@custom-elements-manifest/analyzer": "0.11.0",
         "@storybook/addon-a11y": "^11.0.7",
         "@storybook/addon-docs": "^11.0.7",
+        "@storybook/addon-themes": "^11.0.7",
         "@storybook/addon-vitest": "^11.0.7",
         "@storybook/web-components-vite": "11.0.7",
         "@types/node": "^24.19.5",

@@ -23,7 +23,21 @@ const Attr = {
  * A horizontal tape that repeats its content and scrolls it endlessly.
  *
  * The tag content is duplicated as needed and animated from right to left.
- * You can style the `css-scroller` tag itself, and its content as you like.
+ *
+ * ### Styling
+ *
+ * The `css-scroller` tag itself can be styled as any element.
+ *
+ * Its content is rendered as copies inside the component's shadow root, so page CSS
+ * selectors (like `css-scroller button`) do not reach it. What does reach it:
+ *
+ * - Inline styles in the content (`style="..."`), which are copied along
+ * - [Inherited](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Inheritance) properties
+ *   set on `css-scroller` or its ancestors, like `color`, `font-*`, `line-height`, `letter-spacing`,
+ *   `text-transform`, `text-shadow` and `white-space`
+ * - Custom properties (`--my-color`), so theme variables can be used in inline styles via `var(--my-color)`
+ *
+ * Non-inherited properties like `background`, `border` and `padding` apply to the `css-scroller` box only.
  *
  * There are attributes for `speed`, `paused`, `user-pausable` and `gap`, which
  * are also reflected as read/write props (except `gap`, which is not writeable).
@@ -126,6 +140,9 @@ export class CssScroller extends HTMLElement {
         const range = document.createRange();
         range.selectNodeContents(this);
         const part = range.cloneContents();
+        // strip bad (or not useful) elements
+        const elementsToStrip = part.querySelectorAll("style, link, script");
+        elementsToStrip.forEach((el) => el.remove());
         this.#scrollItemTemplate.append(part);
     }
 

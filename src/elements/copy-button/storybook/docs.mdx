@@ -1,0 +1,13 @@
+import { Meta, Title, Description, Primary, Controls, Stories } from "@storybook/addon-docs/blocks";
+import * as stories from "./stories";
+
+<Meta of={stories} name="Docs" />
+
+<Title />
+<Description />
+<Primary />
+<Controls />
+
+{/* the primary story is already rendered above: rendering it again would duplicate its ids */}
+
+<Stories includePrimary={false} />

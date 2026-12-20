@@ -1,0 +1,26 @@
+[data-component-scope="css-scroller"] {
+    /* -- START styles to apply for the whole stories page */
+    _color: _whatever;
+    /* -- END  */
+
+    /** -- START styles to apply when __any theme__ is applied on this stories page */
+    &[data-theme]:not([data-theme=""]) {
+    }
+    /** -- END */
+
+    /** -- START theme-1 */
+    &[data-theme="theme-1"] {
+        color: #222;
+        background-color: #f2f2f2;
+
+        css-scroller {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            padding-block: 1rem;
+            color: #f2f2f2;
+            background-color: steelblue;
+            border-top: 2px solid cadetblue;
+            border-bottom: 2px solid cadetblue;
+        }
+    }
+    /** -- END */
+}
