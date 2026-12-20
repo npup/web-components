@@ -1,621 +1,568 @@
 {
-    "schemaVersion": "1.0.0",
-    "readme": "",
-    "modules": [
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/elements/copy-button/component.ts",
+      "declarations": [
         {
-            "kind": "javascript-module",
-            "path": "src/elements/copy-button/component.ts",
-            "declarations": [
-                {
-                    "kind": "variable",
-                    "name": "elementName",
-                    "type": {
-                        "text": "string"
-                    },
-                    "default": "\"copy-button\""
-                },
-                {
-                    "kind": "class",
-                    "description": "A button that can copy some element's text into the clipboard.\n\n- Its `for` attribute takes the `ìd` of an element whose text shall be copied.\n- The button renders with its default icon, or, if provided - with slotted content.\n\nThere is visual (including animations) and haptic feeback.\n\n- Haptic feedback can be opted out of with the attribute `no-haptic`\n- A highlight effect on the target element can be opted out of with the attribute `no-highlight`\n\nThe moving animations respect a user's `prefers-reduced-motion` setting.\n\nSuccess and failure events are dispatched, for anyone to listen to:\n```javascript\nelem.addEventListener(`copy-button--success`, (e) => {\n   console.log(e.detail);\n});\nelem.addEventListener(`copy-button--failure`, (e) => {\n   console.log(e.detail);\n});\n```",
-                    "name": "CopyButton",
-                    "members": [
-                        {
-                            "kind": "field",
-                            "name": "#root",
-                            "privacy": "private",
-                            "type": {
-                                "text": "ShadowRoot"
-                            },
-                            "default": "root"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#slot",
-                            "privacy": "private",
-                            "type": {
-                                "text": "HTMLSlotElement"
-                            },
-                            "default": "this.#root.querySelector(\"slot\")!"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#button",
-                            "privacy": "private",
-                            "type": {
-                                "text": "HTMLButtonElement"
-                            },
-                            "default": "this.#root.querySelector(\"button\")!"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#copyIcon",
-                            "privacy": "private",
-                            "type": {
-                                "text": "HTMLSpanElement"
-                            },
-                            "default": "this.#root.querySelector(\"#copy-icon\")!"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#successIcon",
-                            "privacy": "private",
-                            "type": {
-                                "text": "HTMLSpanElement"
-                            },
-                            "default": "this.#root.querySelector(\"#success-icon\")!"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#failureIcon",
-                            "privacy": "private",
-                            "type": {
-                                "text": "HTMLSpanElement"
-                            },
-                            "default": "this.#root.querySelector(\"#failure-icon\")!"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#main",
-                            "privacy": "private",
-                            "type": {
-                                "text": "HTMLSpanElement"
-                            },
-                            "default": "this.#root.querySelector(\"#main\")!"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#status",
-                            "privacy": "private",
-                            "type": {
-                                "text": "HTMLSpanElement"
-                            },
-                            "default": "this.#root.querySelector(\"#status\")!"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#handleButtonClick",
-                            "privacy": "private"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#doCopy",
-                            "privacy": "private"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#dispatchEventStatusSuccess",
-                            "privacy": "private",
-                            "parameters": [
-                                {
-                                    "name": "target",
-                                    "type": {
-                                        "text": "HTMLElement"
-                                    }
-                                },
-                                {
-                                    "name": "text",
-                                    "type": {
-                                        "text": "string"
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#dispatchEventStatusFailure",
-                            "privacy": "private",
-                            "parameters": [
-                                {
-                                    "name": "target",
-                                    "type": {
-                                        "text": "HTMLElement | null"
-                                    }
-                                },
-                                {
-                                    "name": "error",
-                                    "type": {
-                                        "text": "unknown"
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#statusMessageTimer",
-                            "privacy": "private",
-                            "type": {
-                                "text": "ReturnType<typeof setTimeout> | undefined"
-                            }
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#statusMessageDurationMs",
-                            "privacy": "private",
-                            "type": {
-                                "text": "number"
-                            },
-                            "static": true,
-                            "default": "2000"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#setStatusText",
-                            "privacy": "private",
-                            "parameters": [
-                                {
-                                    "name": "text",
-                                    "type": {
-                                        "text": "string"
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#onCopySuccess",
-                            "privacy": "private",
-                            "parameters": [
-                                {
-                                    "name": "text",
-                                    "type": {
-                                        "text": "string"
-                                    }
-                                },
-                                {
-                                    "name": "target",
-                                    "type": {
-                                        "text": "HTMLElement"
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#onCopyFailure",
-                            "privacy": "private",
-                            "parameters": [
-                                {
-                                    "name": "error",
-                                    "type": {
-                                        "text": "unknown"
-                                    }
-                                },
-                                {
-                                    "name": "target",
-                                    "type": {
-                                        "text": "HTMLElement | null"
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#vibratePatterns",
-                            "privacy": "private",
-                            "static": true,
-                            "default": "{ success: 20, failure: [30, 60, 30], } satisfies Record<string, VibratePattern>"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#tryBzzz",
-                            "privacy": "private",
-                            "parameters": [
-                                {
-                                    "name": "kind",
-                                    "type": {
-                                        "text": "CopyResult"
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#feedbackAnimations",
-                            "privacy": "private",
-                            "type": {
-                                "text": "object"
-                            },
-                            "static": true,
-                            "default": "{ duration: 1500, hold: 0.5, // part of the duration the check stays fully visible keyframes: { motion: { shown: { opacity: 1, scale: 1 }, hidden: { opacity: 0, scale: 0 } }, still: { shown: { opacity: 1 }, hidden: { opacity: 0 } }, }, shake: [ { translate: \"0\" }, { translate: \"-0.2em\" }, { translate: \"0.2em\" }, { translate: \"-0.2em\" }, { translate: \"0.2em\" }, { translate: \"-0.2em\" }, { translate: \"0.2em\" }, { translate: \"0\" }, ], targetFlash: [ { outlineColor: \"transparent\" }, { outlineColor: \"black\" }, { outlineColor: \"white\" }, { outlineColor: \"black\" }, { outlineColor: \"transparent\" }, ].map((frame) => ({ ...frame, outlineStyle: \"solid\", outlineWidth: \"2px\", outlineOffset: \"2px\" })), }"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#isPrefersReducedMotion",
-                            "privacy": "private"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#showFeedback",
-                            "privacy": "private",
-                            "parameters": [
-                                {
-                                    "name": "kind",
-                                    "type": {
-                                        "text": "CopyResult"
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#tryHighlightTarget",
-                            "privacy": "private",
-                            "parameters": [
-                                {
-                                    "name": "target",
-                                    "type": {
-                                        "text": "HTMLElement"
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "field",
-                            "name": "for",
-                            "type": {
-                                "text": "string | null"
-                            },
-                            "description": "`for`"
-                        }
-                    ],
-                    "events": [
-                        {
-                            "name": "copy-button--success",
-                            "type": {
-                                "text": "CustomEvent"
-                            },
-                            "description": "Text was copied. `detail: { target, text }`"
-                        },
-                        {
-                            "name": "copy-button--failure",
-                            "type": {
-                                "text": "CustomEvent"
-                            },
-                            "description": "Copying failed. `detail: { target, error }`"
-                        }
-                    ],
-                    "attributes": [
-                        {
-                            "type": {
-                                "text": "string"
-                            },
-                            "description": "id of element to copy on activating the control",
-                            "name": "for"
-                        },
-                        {
-                            "type": {
-                                "text": "boolean"
-                            },
-                            "description": "boolean attribute, whether to disallow a subtle haptic feedback effect on copy attempts",
-                            "name": "no-haptic"
-                        },
-                        {
-                            "type": {
-                                "text": "boolean"
-                            },
-                            "description": "boolean attribute, whether to disallow a highlight feedback effect on the target element on copy success",
-                            "name": "no-highlight"
-                        }
-                    ],
-                    "superclass": {
-                        "name": "HTMLElement"
-                    },
-                    "tagName": "copy-button",
-                    "customElement": true
-                }
-            ],
-            "exports": [
-                {
-                    "kind": "js",
-                    "name": "elementName",
-                    "declaration": {
-                        "name": "elementName",
-                        "module": "src/elements/copy-button/component.ts"
-                    }
-                },
-                {
-                    "kind": "js",
-                    "name": "CopyButton",
-                    "declaration": {
-                        "name": "CopyButton",
-                        "module": "src/elements/copy-button/component.ts"
-                    }
-                }
-            ]
+          "kind": "variable",
+          "name": "elementName",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"copy-button\""
         },
         {
-            "kind": "javascript-module",
-            "path": "src/elements/css-scroller/component.ts",
-            "declarations": [
+          "kind": "class",
+          "description": "A button that can copy some element's text into the clipboard.\n\n- Its `for` attribute takes the `ìd` of an element whose text shall be copied\n- The button renders with its default icon, or, if provided - with slotted content\n\nThere is both visual (including animations), and haptic feeback.\n\n- A highlight effect on the target element can be opted out of with the attribute `no-highlight`\n- The moving animations respect a user's `prefers-reduced-motion` setting\n- Haptic feedback can be opted out of with the attribute `no-haptic`\n\nSuccess and failure events are dispatched, for anyone to listen to:\n```javascript\nelem.addEventListener(`copy-button--success`, (e) => {\n   console.log(e.detail);\n});\nelem.addEventListener(`copy-button--failure`, (e) => {\n   console.log(e.detail);\n});\n```",
+          "name": "CopyButton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#root",
+              "privacy": "private",
+              "type": {
+                "text": "ShadowRoot"
+              },
+              "default": "root"
+            },
+            {
+              "kind": "field",
+              "name": "#slot",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLSlotElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#button",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLButtonElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#copyIcon",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLSpanElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#successIcon",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLSpanElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#failureIcon",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLSpanElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#main",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLSpanElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#status",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLSpanElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#handleButtonClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#doCopy",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#dispatchEventStatusSuccess",
+              "privacy": "private",
+              "parameters": [
                 {
-                    "kind": "variable",
-                    "name": "elementName",
-                    "type": {
-                        "text": "string"
-                    },
-                    "default": "\"css-scroller\""
+                  "name": "target",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
                 },
                 {
-                    "kind": "class",
-                    "description": "A horizontal tape that repeats its content and scrolls it endlessly.",
-                    "name": "CssScroller",
-                    "members": [
-                        {
-                            "kind": "field",
-                            "name": "#template",
-                            "privacy": "private",
-                            "type": {
-                                "text": "HTMLTemplateElement"
-                            },
-                            "static": true
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#root",
-                            "privacy": "private",
-                            "type": {
-                                "text": "ShadowRoot"
-                            }
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#elementInternals",
-                            "privacy": "private",
-                            "type": {
-                                "text": "ElementInternals"
-                            }
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#maxWidth",
-                            "privacy": "private",
-                            "type": {
-                                "text": "number"
-                            },
-                            "static": true,
-                            "default": "5000"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#defaultSpeed",
-                            "privacy": "private",
-                            "type": {
-                                "text": "number"
-                            },
-                            "static": true,
-                            "default": "50"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#defaultGap",
-                            "privacy": "private",
-                            "type": {
-                                "text": "CSSNumericValue"
-                            },
-                            "static": true
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#scroll",
-                            "privacy": "private",
-                            "type": {
-                                "text": "HTMLDivElement"
-                            },
-                            "default": "scroll"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#scrollItemTemplate",
-                            "privacy": "private",
-                            "type": {
-                                "text": "HTMLSpanElement"
-                            },
-                            "default": "itemTemplate"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#itemsCount",
-                            "privacy": "private",
-                            "type": {
-                                "text": "number"
-                            },
-                            "default": "0"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#itemWidth",
-                            "privacy": "private",
-                            "type": {
-                                "text": "number"
-                            },
-                            "default": "0"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#animation",
-                            "privacy": "private",
-                            "type": {
-                                "text": "Animation | undefined"
-                            },
-                            "default": "undefined"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#_initialized",
-                            "privacy": "private",
-                            "type": {
-                                "text": "boolean"
-                            },
-                            "static": true,
-                            "default": "false"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#staticInit",
-                            "static": true,
-                            "privacy": "private"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#setupAria",
-                            "privacy": "private"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#setup",
-                            "privacy": "private"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#gap",
-                            "privacy": "private",
-                            "type": {
-                                "text": "CSSNumericValue"
-                            }
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#createScrollItemTemplate",
-                            "privacy": "private"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#cloneTemplate",
-                            "privacy": "private"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#setDuration",
-                            "privacy": "private"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#applySpeed",
-                            "privacy": "private"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "#didSetTabIdx",
-                            "privacy": "private",
-                            "type": {
-                                "text": "boolean"
-                            },
-                            "default": "false"
-                        },
-                        {
-                            "kind": "method",
-                            "name": "#applyUserPauseAble",
-                            "privacy": "private"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "speed",
-                            "type": {
-                                "text": "number"
-                            },
-                            "description": "`speed`"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "gap",
-                            "type": {
-                                "text": "string"
-                            },
-                            "description": "`gap`",
-                            "readonly": true
-                        },
-                        {
-                            "kind": "field",
-                            "name": "paused",
-                            "type": {
-                                "text": "boolean"
-                            },
-                            "description": "`paused` (boolean attribute)"
-                        },
-                        {
-                            "kind": "field",
-                            "name": "userPauseable",
-                            "type": {
-                                "text": "boolean"
-                            },
-                            "description": "`user-pauseable` (boolean attribute)"
-                        }
-                    ],
-                    "attributes": [
-                        {
-                            "type": {
-                                "text": "number"
-                            },
-                            "description": "Scroll speed in px/second. Default is 50 - 0 and means not moving. Can be changed at any time.",
-                            "name": "speed"
-                        },
-                        {
-                            "type": {
-                                "text": "string"
-                            },
-                            "description": "Space between repeats, as a CSS length (% unit is weird though). Default is `1rem`.",
-                            "name": "gap"
-                        },
-                        {
-                            "type": {
-                                "text": "boolean"
-                            },
-                            "description": "Pauses the scrolling. Attribute present means `true`, whatever its value is.",
-                            "name": "paused"
-                        },
-                        {
-                            "type": {
-                                "text": "boolean"
-                            },
-                            "description": "Whether the scrolling shall be pauseable by a user hovering or focusing the scroller element. Attribute present means `true`, whatever its value is.",
-                            "name": "user-pauseable"
-                        }
-                    ],
-                    "superclass": {
-                        "name": "HTMLElement"
-                    },
-                    "tagName": "css-scroller",
-                    "customElement": true
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
                 }
-            ],
-            "exports": [
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#dispatchEventStatusFailure",
+              "privacy": "private",
+              "parameters": [
                 {
-                    "kind": "js",
-                    "name": "elementName",
-                    "declaration": {
-                        "name": "elementName",
-                        "module": "src/elements/css-scroller/component.ts"
-                    }
+                  "name": "target",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
                 },
                 {
-                    "kind": "js",
-                    "name": "CssScroller",
-                    "declaration": {
-                        "name": "CssScroller",
-                        "module": "src/elements/css-scroller/component.ts"
-                    }
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
                 }
-            ]
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#statusMessageTimer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#statusMessageDurationMs",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "static": true,
+              "default": "2000"
+            },
+            {
+              "kind": "method",
+              "name": "#setStatusText",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onCopySuccess",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onCopyFailure",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                },
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#vibratePatterns",
+              "privacy": "private",
+              "static": true,
+              "default": "{ success: 20, failure: [30, 60, 30], } satisfies Record<string, VibratePattern>"
+            },
+            {
+              "kind": "method",
+              "name": "#tryBzzz",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "CopyResult"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#feedbackAnimations",
+              "privacy": "private",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ duration: 1500, hold: 0.5, // part of the duration the check stays fully visible keyframes: { motion: { shown: { opacity: 1, scale: 1 }, hidden: { opacity: 0, scale: 0 } }, still: { shown: { opacity: 1 }, hidden: { opacity: 0 } }, }, shake: [ { translate: \"0\" }, { translate: \"-0.2em\" }, { translate: \"0.2em\" }, { translate: \"-0.2em\" }, { translate: \"0.2em\" }, { translate: \"-0.2em\" }, { translate: \"0.2em\" }, { translate: \"0\" }, ], targetFlash: [ { outlineColor: \"transparent\" }, { outlineColor: \"black\" }, { outlineColor: \"white\" }, { outlineColor: \"black\" }, { outlineColor: \"transparent\" }, ].map((frame) => ({ ...frame, outlineStyle: \"solid\", outlineWidth: \"2px\", outlineOffset: \"2px\" })), }"
+            },
+            {
+              "kind": "method",
+              "name": "#isPrefersReducedMotion",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#showFeedback",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "CopyResult"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#tryHighlightTarget",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "for",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "`for`"
+            }
+          ],
+          "events": [
+            {
+              "name": "copy-button--success",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Text was copied. `detail: { target, text }`"
+            },
+            {
+              "name": "copy-button--failure",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Copying failed. `detail: { target, error }`"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "id of element to copy on activating the control",
+              "name": "for"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "boolean attribute, whether to disallow a subtle haptic feedback effect on copy attempts",
+              "name": "no-haptic"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "boolean attribute, whether to disallow a highlight feedback effect on the target element on copy success",
+              "name": "no-highlight"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "copy-button",
+          "customElement": true
         }
-    ]
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "elementName",
+          "declaration": {
+            "name": "elementName",
+            "module": "src/elements/copy-button/component.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CopyButton",
+          "declaration": {
+            "name": "CopyButton",
+            "module": "src/elements/copy-button/component.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/elements/css-scroller/component.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "elementName",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"css-scroller\""
+        },
+        {
+          "kind": "class",
+          "description": "A horizontal tape that repeats its content and scrolls it endlessly.\n\nThe tag content is duplicated as needed and animated from right to left.\nYou can style the `css-scroller` tag itself, and its content as you like.\n\nThere are attributes for `speed`, `paused`, `user-pausable` and `gap`, which\nare also reflected as read/write props (except `gap`, which is not writeable).",
+          "name": "CssScroller",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#elementInternals",
+              "privacy": "private",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "default": "elementInternals"
+            },
+            {
+              "kind": "field",
+              "name": "#maxWidth",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "static": true,
+              "default": "5000"
+            },
+            {
+              "kind": "field",
+              "name": "#defaultSpeed",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "static": true,
+              "default": "50"
+            },
+            {
+              "kind": "field",
+              "name": "#defaultGap",
+              "privacy": "private",
+              "static": true
+            },
+            {
+              "kind": "field",
+              "name": "#scroll",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLDivElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#scrollItemTemplate",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLSpanElement"
+              },
+              "default": "itemTemplate"
+            },
+            {
+              "kind": "field",
+              "name": "#animation",
+              "privacy": "private",
+              "type": {
+                "text": "Animation | undefined"
+              },
+              "default": "undefined"
+            },
+            {
+              "kind": "method",
+              "name": "#setupAria",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#setup",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#gap",
+              "privacy": "private",
+              "type": {
+                "text": "CSSNumericValue"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#createScrollItemTemplate",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#cloneTemplate",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#setDuration",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "data",
+                  "type": {
+                    "text": "{ itemsCount: number; itemWidth: number }"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#applySpeed",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#didSetTabIdx",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "#applyUserPauseable",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "speed",
+              "type": {
+                "text": "number"
+              },
+              "description": "`speed`"
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "type": {
+                "text": "string"
+              },
+              "description": "`gap`",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "paused",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "`paused` (boolean attribute)"
+            },
+            {
+              "kind": "field",
+              "name": "userPauseable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "`user-pauseable` (boolean attribute)"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Scroll speed in px/second. Default is 50 - 0 and means not moving.",
+              "name": "speed"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Space between repeats, as a CSS length (% unit is weird though). Default is `1rem`.",
+              "name": "gap"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pauses the scrolling. Attribute present means `true`, whatever its value is.",
+              "name": "paused"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the scrolling shall be pauseable by a user hovering or focusing the scroller element. Attribute present means `true`, whatever its value is.",
+              "name": "user-pauseable"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "css-scroller",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "elementName",
+          "declaration": {
+            "name": "elementName",
+            "module": "src/elements/css-scroller/component.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CssScroller",
+          "declaration": {
+            "name": "CssScroller",
+            "module": "src/elements/css-scroller/component.ts"
+          }
+        }
+      ]
+    }
+  ]
 }

@@ -1,4 +1,4 @@
-import { setup } from "@/helpers";
+import { assertElement, setup } from "@/helpers";
 
 import htmlSource from "./template.html?raw";
 import copyIcon from "./icons/copy.svg?raw";
@@ -34,6 +34,12 @@ const uid = "0629bfbc-da96-4d12-af0c-5dec0dfb5da6"; // must _never_ change
 
 /** @internal */
 export const token: symbol = Symbol.for(`${elementName}:${uid}`);
+
+const Attr = {
+    FOR: "for",
+    NO_HAPTIC: "no-haptic",
+    NO_HIGHLIGHT: "no-highlight",
+} as const;
 
 /**
  * A button that can copy some element's text into the clipboard.
@@ -91,19 +97,20 @@ export class CopyButton extends HTMLElement {
         super();
         const { root } = setup(this, elementName, html, "closed");
         this.#root = root;
-        this.#button = this.#root.querySelector("button")!;
-        this.#main = this.#root.querySelector("#main")!;
-        this.#status = this.#root.querySelector("#status")!;
-        this.#copyIcon = this.#root.querySelector("#copy-icon")!;
-        this.#slot = this.#root.querySelector("slot")!;
-        this.#successIcon = this.#root.querySelector("#success-icon")!;
-        this.#failureIcon = this.#root.querySelector("#failure-icon")!;
+
+        this.#button = assertElement(HTMLButtonElement, root, "button", elementName);
+        this.#main = assertElement(HTMLSpanElement, root, "#main", elementName);
+        this.#status = assertElement(HTMLSpanElement, root, "#status", elementName);
+        this.#copyIcon = assertElement(HTMLSpanElement, root, "#copy-icon", elementName);
+        this.#slot = assertElement(HTMLSlotElement, root, "slot", elementName);
+        this.#successIcon = assertElement(HTMLSpanElement, root, "#success-icon", elementName);
+        this.#failureIcon = assertElement(HTMLSpanElement, root, "#failure-icon", elementName);
 
         // listener+handler to hide default icon if slotted content is present
         this.#slot.addEventListener("slotchange", () => {
             const hasContent = this.#slot
                 .assignedNodes()
-                .some((node) => node.nodeType !== Node.TEXT_NODE || node.textContent!.trim() !== "");
+                .some((node) => node.nodeType !== Node.TEXT_NODE || (node.textContent ?? "").trim() !== "");
             this.#copyIcon.hidden = hasContent;
         });
     }
@@ -211,7 +218,7 @@ export class CopyButton extends HTMLElement {
     } satisfies Record<string, VibratePattern>;
 
     #tryBzzz(kind: CopyResult) {
-        if (this.hasAttribute("no-haptic")) {
+        if (this.hasAttribute(Attr.NO_HAPTIC)) {
             return;
         }
         const { [kind]: signal } = CopyButton.#vibratePatterns;
@@ -280,7 +287,7 @@ export class CopyButton extends HTMLElement {
     }
 
     #tryHighlightTarget(target: HTMLElement) {
-        if (this.hasAttribute("no-highlight")) {
+        if (this.hasAttribute(Attr.NO_HIGHLIGHT)) {
             return;
         }
         const { duration, hold } = CopyButton.#feedbackAnimations;
@@ -294,9 +301,9 @@ export class CopyButton extends HTMLElement {
      * `for`
      */
     get for(): string | null {
-        return this.getAttribute("for");
+        return this.getAttribute(Attr.FOR);
     }
     set for(id: string) {
-        this.setAttribute("for", id);
+        this.setAttribute(Attr.FOR, id);
     }
 }

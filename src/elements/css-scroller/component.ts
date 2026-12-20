@@ -1,3 +1,4 @@
+import { assertElement, setup } from "@/helpers";
 import html from "./template.html?raw";
 
 declare global {
@@ -10,6 +11,13 @@ export const elementName = "css-scroller";
 const uid = "156fe75c-7b57-4290-b8b4-66dcc4af5ac6"; // must _never_ change
 /** @internal */
 export const token: symbol = Symbol.for(`CssScroller:${uid}`);
+
+const Attr = {
+    GAP: "gap",
+    SPEED: "speed",
+    PAUSED: "paused",
+    USER_PAUSEABLE: "user-pauseable",
+} as const;
 
 /**
  * A horizontal tape that repeats its content and scrolls it endlessly.
@@ -30,45 +38,21 @@ export class CssScroller extends HTMLElement {
     /** @internal */
     static [token] = true;
 
-    static #template: HTMLTemplateElement; // instantiated lazily on first constructor call
-    #root: ShadowRoot;
     #elementInternals: ElementInternals;
 
     static #maxWidth = 5000; // px ("should be enough for anyone")
     static #defaultSpeed = 50; // px/second
-    static #defaultGap: CSSNumericValue; // instantiated lazily on first constructor call
+    static #defaultGap = CSS.rem(1);
 
     #scroll: HTMLDivElement;
     #scrollItemTemplate: HTMLSpanElement;
-    #itemsCount: number;
-    #itemWidth: number;
-    #animation: Animation | undefined;
-
-    static #_initialized = false;
-    static #staticInit() {
-        if (CssScroller.#_initialized) {
-            return;
-        }
-        CssScroller.#template = parseTemplate(html);
-        CssScroller.#defaultGap = CSSNumericValue.parse("1rem");
-        CssScroller.#_initialized = true;
-    }
+    #animation: Animation | undefined = undefined;
 
     constructor() {
         super();
-        CssScroller.#staticInit();
-        this.#root = this.attachShadow({ mode: "closed" });
-        this.#root.append(document.importNode(CssScroller.#template.content, true));
-        const scroll = this.#root.querySelector<HTMLDivElement>(".scroll");
-        if (!scroll) {
-            throw Error(`${elementName}: Did not find .scroll div element in css-scroller tpl`);
-        }
-        this.#scroll = scroll;
-        this.#itemsCount = 0;
-        this.#itemWidth = 0;
-        this.#animation = undefined;
-        this.#gap = CssScroller.#defaultGap;
-        this.#elementInternals = this.attachInternals();
+        const { root, elementInternals } = setup(this, elementName, html, "closed");
+        this.#scroll = assertElement(HTMLDivElement, root, ".scroll", elementName);
+        this.#elementInternals = elementInternals;
 
         this.#setupAria();
 
@@ -100,17 +84,15 @@ export class CssScroller extends HTMLElement {
         this.#gap = CssScroller.#defaultGap;
         this.#animation = undefined;
 
-        if (this.hasAttribute("gap")) {
-            const gapAttr = this.getAttribute("gap")!;
+        const gapAttr = this.getAttribute(Attr.GAP);
+        if (gapAttr != null) {
             try {
                 this.#gap = CSSNumericValue.parse(gapAttr);
             } catch (ex: unknown) {
-                const msg = ex instanceof Error ? ex.message : String(ex);
-                console.error(`${elementName}: Error`, msg);
                 console.warn(
-                    `${elementName}: Invalid gap attribute "${gapAttr}". Falling back to "${CssScroller.#defaultGap.toString()}"`
+                    `${elementName}: Invalid gap attribute "${gapAttr}". Falling back to "${CssScroller.#defaultGap.toString()}"`,
+                    ex
                 );
-                this.#gap = CssScroller.#defaultGap;
             }
         }
 
@@ -118,29 +100,28 @@ export class CssScroller extends HTMLElement {
         this.#scroll.style.setProperty("--css-scroller--padding-inline", this.#gap.div(2).toString());
         this.#createScrollItemTemplate();
 
-        this.#applyUserPauseAble();
+        this.#applyUserPauseable();
 
         // create one item, append to container and measure it
         const item = this.#cloneTemplate();
         this.#scroll.append(item);
         const { width: itemWidth } = item.getBoundingClientRect();
-        this.#itemWidth = itemWidth;
 
         // calculate how many we need in total
-        this.#itemsCount = Math.ceil(CssScroller.#maxWidth / this.#itemWidth) * 2;
+        const itemsCount = Math.ceil(CssScroller.#maxWidth / itemWidth) * 2;
 
         // add however many more is needed
         let added = 1;
-        while (added++ < this.#itemsCount) {
+        while (added++ < itemsCount) {
             const span = this.#cloneTemplate();
             this.#scroll.append(span);
         }
 
-        this.#setDuration();
+        this.#setDuration({ itemsCount, itemWidth });
         this.#applySpeed();
     }
 
-    #gap: CSSNumericValue;
+    #gap: CSSNumericValue = CssScroller.#defaultGap;
     #createScrollItemTemplate() {
         const range = document.createRange();
         range.selectNodeContents(this);
@@ -154,9 +135,9 @@ export class CssScroller extends HTMLElement {
 
     // Set the animation duration for one pass (50% of the total width) at the default speed.
     // The actual speed is applied as a playback rate on top of that, see #applySpeed.
-    // Note: needs the item count and item width set
-    #setDuration() {
-        const pixelsToScroll = (this.#itemsCount * this.#itemWidth) / 2;
+    #setDuration(data: { itemsCount: number; itemWidth: number }) {
+        const { itemsCount, itemWidth } = data;
+        const pixelsToScroll = (itemsCount * itemWidth) / 2;
         const scrollSeconds = pixelsToScroll / CssScroller.#defaultSpeed;
         this.#scroll.style.setProperty("--css-scroller--duration", `${scrollSeconds}s`);
         this.#animation = this.#scroll
@@ -170,8 +151,8 @@ export class CssScroller extends HTMLElement {
         this.#animation?.updatePlaybackRate(Math.max(0, this.speed) / CssScroller.#defaultSpeed);
     }
     #didSetTabIdx = false;
-    #applyUserPauseAble() {
-        if (this.hasAttribute("user-pauseable")) {
+    #applyUserPauseable() {
+        if (this.hasAttribute(Attr.USER_PAUSEABLE)) {
             if (!this.hasAttribute("tabindex")) {
                 this.setAttribute("tabindex", "0");
                 this.#didSetTabIdx = true;
@@ -188,11 +169,11 @@ export class CssScroller extends HTMLElement {
      * `speed`
      */
     get speed(): number {
-        const speed = parseInt(this.getAttribute("speed") ?? "");
+        const speed = parseInt(this.getAttribute(Attr.SPEED) ?? "");
         return isNaN(speed) ? CssScroller.#defaultSpeed : speed;
     }
     set speed(speed: number) {
-        this.setAttribute("speed", String(speed));
+        this.setAttribute(Attr.SPEED, String(speed));
     }
 
     /**
@@ -206,35 +187,35 @@ export class CssScroller extends HTMLElement {
      * `paused` (boolean attribute)
      */
     get paused(): boolean {
-        return this.hasAttribute("paused");
+        return this.hasAttribute(Attr.PAUSED);
     }
     set paused(paused: boolean) {
-        this.toggleAttribute("paused", paused);
+        this.toggleAttribute(Attr.PAUSED, paused);
     }
 
     /**
      * `user-pauseable` (boolean attribute)
      */
     get userPauseable(): boolean {
-        return this.hasAttribute("user-pauseable");
+        return this.hasAttribute(Attr.USER_PAUSEABLE);
     }
     set userPauseable(userPauseable: boolean) {
-        this.toggleAttribute("user-pauseable", userPauseable);
+        this.toggleAttribute(Attr.USER_PAUSEABLE, userPauseable);
     }
 
     // attributes ("paused" is handled in CSS only)
-    static observedAttributes = ["speed", "user-pauseable"] as const;
+    static observedAttributes = [Attr.SPEED, Attr.USER_PAUSEABLE] as const;
     attributeChangedCallback(
         name: ObservedAttributeName,
         _oldValue: string | null | undefined,
         _newValue: string | null | undefined
     ) {
         switch (name) {
-            case "speed":
+            case Attr.SPEED:
                 this.#applySpeed();
                 break;
-            case "user-pauseable":
-                this.#applyUserPauseAble();
+            case Attr.USER_PAUSEABLE:
+                this.#applyUserPauseable();
                 break;
             default:
                 break;
@@ -243,13 +224,3 @@ export class CssScroller extends HTMLElement {
 }
 
 type ObservedAttributeName = (typeof CssScroller.observedAttributes)[number];
-
-function parseTemplate(source: string): HTMLTemplateElement {
-    const outer = document.createElement("template");
-    outer.innerHTML = source;
-    const inner = outer.content.querySelector("template");
-    if (!inner) {
-        throw Error(`${elementName}: Did not find <template> in template file`);
-    }
-    return inner;
-}
